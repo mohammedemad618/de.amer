@@ -1,6 +1,7 @@
-﻿import * as React from 'react'
+import * as React from 'react'
 import { Slot } from '@radix-ui/react-slot'
 import { cn } from '@/lib/utils/cn'
+import { Spinner } from '@/components/ui/spinner'
 
 type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'success'
 
@@ -10,6 +11,7 @@ type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant
   size?: ButtonSize
   asChild?: boolean
+  isLoading?: boolean
 }
 
 const variantClasses: Record<ButtonVariant, string> = {
@@ -26,8 +28,16 @@ const sizeClasses: Record<ButtonSize, string> = {
   lg: 'px-6 py-3 text-lg'
 }
 
-export function Button({ className, variant = 'primary', size = 'md', asChild = false, ...props }: ButtonProps) {
+const spinnerSizes: Record<ButtonSize, string> = {
+  sm: 'h-4 w-4',
+  md: 'h-5 w-5',
+  lg: 'h-6 w-6'
+}
+
+export function Button({ className, variant = 'primary', size = 'md', asChild = false, isLoading = false, children, disabled, ...props }: ButtonProps) {
   const Component = asChild ? Slot : 'button'
+  const isDisabled = disabled || isLoading
+
   return (
     <Component
       className={cn(
@@ -36,9 +46,17 @@ export function Button({ className, variant = 'primary', size = 'md', asChild = 
         sizeClasses[size],
         className
       )}
+      disabled={isDisabled}
       {...props}
-    />
+    >
+      {isLoading && !asChild ? (
+        <>
+          <Spinner className={cn('me-2', spinnerSizes[size])} />
+          {children}
+        </>
+      ) : (
+        children
+      )}
+    </Component>
   )
 }
-
-
