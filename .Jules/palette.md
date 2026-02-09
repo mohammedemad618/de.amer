@@ -1,0 +1,1 @@
+## 2024-05-22 - Consistent Loading States in RTL\n**Learning:** Adding `isLoading` to buttons in an RTL layout requires careful spacing. Using `me-2` (margin-inline-end) ensures the spinner is correctly positioned relative to the text.\n**Action:** Always use logical properties (`me-`, `ms-`, `pe-`, `ps-`) for spacing components to ensure RTL compatibility.
