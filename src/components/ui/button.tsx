@@ -1,6 +1,7 @@
-﻿import * as React from 'react'
+import * as React from 'react'
 import { Slot } from '@radix-ui/react-slot'
 import { cn } from '@/lib/utils/cn'
+import { Spinner } from './spinner'
 
 type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'success'
 
@@ -10,6 +11,7 @@ type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant
   size?: ButtonSize
   asChild?: boolean
+  isLoading?: boolean
 }
 
 const variantClasses: Record<ButtonVariant, string> = {
@@ -26,19 +28,56 @@ const sizeClasses: Record<ButtonSize, string> = {
   lg: 'px-6 py-3 text-lg'
 }
 
-export function Button({ className, variant = 'primary', size = 'md', asChild = false, ...props }: ButtonProps) {
+export function Button({
+  className,
+  variant = 'primary',
+  size = 'md',
+  asChild = false,
+  isLoading = false,
+  children,
+  disabled,
+  ...props
+}: ButtonProps) {
   const Component = asChild ? Slot : 'button'
+
+  if (asChild) {
+    return (
+      <Component
+        className={cn(
+          'inline-flex items-center justify-center rounded-xl font-semibold transition focus-ring disabled:cursor-not-allowed disabled:opacity-50',
+          variantClasses[variant],
+          sizeClasses[size],
+          className
+        )}
+        disabled={disabled || isLoading}
+        aria-busy={isLoading ? true : undefined}
+        {...props}
+      >
+        {children}
+      </Component>
+    )
+  }
+
   return (
-    <Component
+    <button
       className={cn(
-        'inline-flex items-center justify-center rounded-xl font-semibold transition focus-ring disabled:cursor-not-allowed disabled:opacity-50',
+        'inline-flex items-center justify-center rounded-xl font-semibold transition focus-ring disabled:cursor-not-allowed disabled:opacity-50 relative',
         variantClasses[variant],
         sizeClasses[size],
         className
       )}
+      disabled={disabled || isLoading}
+      aria-busy={isLoading ? true : undefined}
       {...props}
-    />
+    >
+      {isLoading && (
+        <span className="absolute inset-0 flex items-center justify-center">
+             <Spinner className="h-5 w-5" />
+        </span>
+      )}
+      <span className={cn(isLoading && "opacity-0")}>
+        {children}
+      </span>
+    </button>
   )
 }
-
-
