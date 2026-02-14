@@ -1,11 +1,11 @@
-﻿import * as React from 'react'
+import * as React from 'react'
 import { cn } from '@/lib/utils/cn'
 
-type InputSize = 'sm' | 'md' | 'lg'
+export type InputSize = 'sm' | 'md' | 'lg'
 
-type InputState = 'default' | 'error' | 'disabled'
+export type InputState = 'default' | 'error' | 'disabled'
 
-type InputProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> & {
+export type InputProps = Omit<React.ComponentProps<'input'>, 'size'> & {
   size?: InputSize
   state?: InputState
 }
@@ -38,5 +38,3 @@ export function Input({ className, size = 'md', state = 'default', disabled, ...
     />
   )
 }
-
-
