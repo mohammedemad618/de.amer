@@ -1,0 +1,19 @@
+
+> medical-education-platform@1.0.0 dev /app
+> next dev
+
+▲ Next.js 16.1.6 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.0.2:3000
+
+✓ Starting...
+✓ Ready in 773ms
+○ Compiling /auth/login ...
+⚠ DATABASE_URL or NETLIFY_DATABASE_URL is missing in development. Using placeholder. Please add your Neon PostgreSQL connection string to your .env file.
+⚠ JWT_SECRET is missing/too short. Generated a temporary secret for local use.
+[DEBUG] env.JWT_SECRET initialized { hasSecret: true, secretLength: 64, secretPrefix: 'ff7ccd08' }
+ GET /auth/login 200 in 8.2s (compile: 7.1s, render: 1132ms)
+ GET /api/auth/csrf 200 in 1633ms (compile: 1603ms, render: 30ms)
+[DEBUG] env.JWT_SECRET initialized { hasSecret: true, secretLength: 64, secretPrefix: 'ff7ccd08' }
+ GET /auth/login 200 in 389ms (compile: 89ms, render: 300ms)
+ GET /api/auth/csrf 200 in 12ms (compile: 4ms, render: 8ms)
