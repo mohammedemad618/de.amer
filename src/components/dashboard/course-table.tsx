@@ -6,7 +6,6 @@ import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { ProgressBar } from './progress-bar'
-import { cn } from '@/lib/utils/cn'
 
 type Enrollment = {
   id: string
@@ -142,6 +141,7 @@ export function CourseTable({ enrollments }: CourseTableProps) {
                 <button
                   onClick={() => handleSort('title')}
                   className='flex items-center gap-1 hover:text-primary'
+                  aria-label={`فرز حسب الدورة ${sortField === 'title' ? (sortDirection === 'asc' ? 'تصاعدي' : 'تنازلي') : ''}`}
                 >
                   الدورة
                   {sortField === 'title' && (sortDirection === 'asc' ? ' ↑' : ' ↓')}
@@ -151,6 +151,7 @@ export function CourseTable({ enrollments }: CourseTableProps) {
                 <button
                   onClick={() => handleSort('category')}
                   className='flex items-center gap-1 hover:text-primary'
+                  aria-label={`فرز حسب الفئة ${sortField === 'category' ? (sortDirection === 'asc' ? 'تصاعدي' : 'تنازلي') : ''}`}
                 >
                   الفئة
                   {sortField === 'category' && (sortDirection === 'asc' ? ' ↑' : ' ↓')}
@@ -160,6 +161,7 @@ export function CourseTable({ enrollments }: CourseTableProps) {
                 <button
                   onClick={() => handleSort('progress')}
                   className='flex items-center gap-1 hover:text-primary'
+                  aria-label={`فرز حسب التقدم ${sortField === 'progress' ? (sortDirection === 'asc' ? 'تصاعدي' : 'تنازلي') : ''}`}
                 >
                   التقدم
                   {sortField === 'progress' && (sortDirection === 'asc' ? ' ↑' : ' ↓')}
@@ -169,6 +171,7 @@ export function CourseTable({ enrollments }: CourseTableProps) {
                 <button
                   onClick={() => handleSort('updated')}
                   className='flex items-center gap-1 hover:text-primary'
+                  aria-label={`فرز حسب آخر تحديث ${sortField === 'updated' ? (sortDirection === 'asc' ? 'تصاعدي' : 'تنازلي') : ''}`}
                 >
                   آخر تحديث
                   {sortField === 'updated' && (sortDirection === 'asc' ? ' ↑' : ' ↓')}

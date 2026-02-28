@@ -872,6 +872,8 @@ export function SettingsClient() {
                     ? `bg-gradient-to-r ${colorGradient} text-white shadow-lg shadow-${category}-500/30 scale-105`
                     : 'bg-white text-neutral-700 hover:bg-neutral-100 hover:shadow-md border border-neutral-200'
                 )}
+                aria-pressed={isActive}
+                aria-label={`تصفية حسب ${categoryInfo.label}`}
               >
                 <span className='text-lg transition-transform group-hover:scale-110'>{categoryInfo.icon}</span>
                 <span>{categoryInfo.label}</span>
@@ -920,6 +922,8 @@ export function SettingsClient() {
                     : 'text-neutral-600 hover:bg-neutral-50'
                 )}
                 title='عرض شبكي'
+                aria-label='عرض شبكي'
+                aria-pressed={viewMode === 'grid'}
               >
                 <svg className='h-5 w-5' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
                   <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z' />
@@ -934,6 +938,8 @@ export function SettingsClient() {
                     : 'text-neutral-600 hover:bg-neutral-50'
                 )}
                 title='عرض قائمة'
+                aria-label='عرض قائمة'
+                aria-pressed={viewMode === 'list'}
               >
                 <svg className='h-5 w-5' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
                   <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M4 6h16M4 12h16M4 18h16' />
@@ -1145,6 +1151,8 @@ export function SettingsClient() {
                     !isExpanded && 'cursor-pointer'
                   )}
                   onClick={() => !isExpanded && toggleExpanded(setting.key)}
+                  aria-labelledby={`setting-label-${setting.key}`}
+                  aria-describedby={description ? `setting-desc-${setting.key}` : undefined}
                 >
                   {/* Gradient Accent */}
                   <div className={`absolute top-0 left-0 h-1 w-full bg-gradient-to-r ${categoryColors[activeTab] || 'from-gray-400 to-gray-500'}`} />
@@ -1157,7 +1165,7 @@ export function SettingsClient() {
                           <span className='text-xl'>{icon}</span>
                         </div>
                         <div className='flex-1 min-w-0'>
-                          <h3 className='mb-1 font-bold text-neutral-900 truncate'>{label}</h3>
+                          <h3 id={`setting-label-${setting.key}`} className='mb-1 font-bold text-neutral-900 truncate'>{label}</h3>
                           <div className='flex flex-wrap gap-1.5'>
                             {isDefault && <Badge variant='info' size='sm'>افتراضي</Badge>}
                             <Badge variant='neutral' size='sm' className='font-mono text-xs'>
@@ -1193,7 +1201,7 @@ export function SettingsClient() {
 
                     {/* Description */}
                     {description && isExpanded && (
-                      <p className='mb-4 text-sm leading-relaxed text-neutral-600'>{description}</p>
+                      <p id={`setting-desc-${setting.key}`} className='mb-4 text-sm leading-relaxed text-neutral-600'>{description}</p>
                     )}
 
                     {/* Code Key */}
@@ -1205,7 +1213,7 @@ export function SettingsClient() {
 
                     {/* Value Input/Display */}
                     {isExpanded && (
-                      <div className='space-y-3' onClick={(e) => e.stopPropagation()}>
+                      <div id={`setting-details-${setting.key}`} className='space-y-3' onClick={(e) => e.stopPropagation()}>
                         {setting.type === 'boolean' ? (
                           <div className='flex items-center gap-4 rounded-lg bg-neutral-50 p-4'>
                             <label className='flex cursor-pointer items-center gap-3'>
@@ -1348,8 +1356,10 @@ export function SettingsClient() {
                           toggleExpanded(setting.key)
                         }}
                         className='mt-4 flex w-full items-center justify-center gap-2 rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-2 text-sm font-semibold text-neutral-700 transition hover:bg-neutral-100'
+                        aria-expanded='false'
+                        aria-controls={`setting-details-${setting.key}`}
                       >
-                        <svg className='h-4 w-4' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
+                        <svg className='h-4 w-4' fill='none' viewBox='0 0 24 24' stroke='currentColor' aria-hidden='true'>
                           <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M19 9l-7 7-7-7' />
                         </svg>
                         عرض التفاصيل
@@ -1361,8 +1371,10 @@ export function SettingsClient() {
                           toggleExpanded(setting.key)
                         }}
                         className='mt-4 flex w-full items-center justify-center gap-2 rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-2 text-sm font-semibold text-neutral-700 transition hover:bg-neutral-100'
+                        aria-expanded='true'
+                        aria-controls={`setting-details-${setting.key}`}
                       >
-                        <svg className='h-4 w-4' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
+                        <svg className='h-4 w-4' fill='none' viewBox='0 0 24 24' stroke='currentColor' aria-hidden='true'>
                           <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M5 15l7-7 7 7' />
                         </svg>
                         إخفاء التفاصيل
