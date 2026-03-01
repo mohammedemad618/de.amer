@@ -1205,7 +1205,7 @@ export function SettingsClient() {
 
                     {/* Value Input/Display */}
                     {isExpanded && (
-                      <div className='space-y-3' onClick={(e) => e.stopPropagation()}>
+                      <div id={`setting-details-${setting.key}`} className='space-y-3' onClick={(e) => e.stopPropagation()}>
                         {setting.type === 'boolean' ? (
                           <div className='flex items-center gap-4 rounded-lg bg-neutral-50 p-4'>
                             <label className='flex cursor-pointer items-center gap-3'>
@@ -1347,6 +1347,8 @@ export function SettingsClient() {
                           e.stopPropagation()
                           toggleExpanded(setting.key)
                         }}
+                        aria-expanded={isExpanded}
+                        aria-controls={`setting-details-${setting.key}`}
                         className='mt-4 flex w-full items-center justify-center gap-2 rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-2 text-sm font-semibold text-neutral-700 transition hover:bg-neutral-100'
                       >
                         <svg className='h-4 w-4' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
@@ -1360,6 +1362,8 @@ export function SettingsClient() {
                           e.stopPropagation()
                           toggleExpanded(setting.key)
                         }}
+                        aria-expanded={isExpanded}
+                        aria-controls={`setting-details-${setting.key}`}
                         className='mt-4 flex w-full items-center justify-center gap-2 rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-2 text-sm font-semibold text-neutral-700 transition hover:bg-neutral-100'
                       >
                         <svg className='h-4 w-4' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
