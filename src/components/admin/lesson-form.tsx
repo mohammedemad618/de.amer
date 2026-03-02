@@ -38,7 +38,7 @@ type LessonFormProps = {
   onCancel?: () => void
 }
 
-export function LessonForm({ courseId, lesson, onSubmit, onCancel }: LessonFormProps) {
+export function LessonForm({ lesson, onSubmit, onCancel }: LessonFormProps) {
   const [isSubmitting, setIsSubmitting] = React.useState(false)
   const [csrfToken, setCsrfToken] = React.useState('')
 
@@ -165,8 +165,8 @@ export function LessonForm({ courseId, lesson, onSubmit, onCancel }: LessonFormP
         </div>
 
         <div className='flex gap-4'>
-          <Button type='submit' disabled={isSubmitting || !csrfToken} className='flex-1'>
-            {isSubmitting ? 'جاري الحفظ...' : lesson ? 'تحديث الدرس' : 'إضافة الدرس'}
+          <Button type='submit' disabled={!csrfToken} isLoading={isSubmitting} className='flex-1'>
+            {lesson ? 'تحديث الدرس' : 'إضافة الدرس'}
           </Button>
           {onCancel && (
             <Button type='button' variant='outline' onClick={onCancel} disabled={isSubmitting}>

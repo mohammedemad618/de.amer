@@ -208,8 +208,8 @@ export function CourseForm({ course, onSubmit, onCancel }: CourseFormProps) {
         </label>
 
         <div className='flex gap-4'>
-          <Button type='submit' disabled={isSubmitting || !csrfToken} className='flex-1'>
-            {isSubmitting ? 'جاري الحفظ...' : course ? 'تحديث الدورة' : 'إضافة الدورة'}
+          <Button type='submit' disabled={!csrfToken} isLoading={isSubmitting} className='flex-1'>
+            {course ? 'تحديث الدورة' : 'إضافة الدورة'}
           </Button>
           {onCancel && (
             <Button type='button' variant='outline' onClick={onCancel} disabled={isSubmitting}>
