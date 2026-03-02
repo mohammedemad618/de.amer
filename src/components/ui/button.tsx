@@ -6,10 +6,13 @@ type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'success'
 
 type ButtonSize = 'sm' | 'md' | 'lg'
 
+import { Spinner } from './spinner'
+
 type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant
   size?: ButtonSize
   asChild?: boolean
+  isLoading?: boolean
 }
 
 const variantClasses: Record<ButtonVariant, string> = {
@@ -26,7 +29,7 @@ const sizeClasses: Record<ButtonSize, string> = {
   lg: 'px-6 py-3 text-lg'
 }
 
-export function Button({ className, variant = 'primary', size = 'md', asChild = false, ...props }: ButtonProps) {
+export function Button({ className, variant = 'primary', size = 'md', asChild = false, isLoading = false, children, disabled, ...props }: ButtonProps) {
   const Component = asChild ? Slot : 'button'
   return (
     <Component
@@ -36,8 +39,18 @@ export function Button({ className, variant = 'primary', size = 'md', asChild = 
         sizeClasses[size],
         className
       )}
+      disabled={isLoading || disabled}
       {...props}
-    />
+    >
+      {isLoading && !asChild ? (
+        <>
+          <Spinner className="me-2" />
+          {children}
+        </>
+      ) : (
+        children
+      )}
+    </Component>
   )
 }
 
