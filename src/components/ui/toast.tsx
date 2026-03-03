@@ -1,7 +1,6 @@
 'use client'
 
 import * as React from 'react'
-import { cn } from '@/lib/utils/cn'
 import { Alert } from './alert'
 
 type ToastVariant = 'success' | 'error' | 'warning' | 'info'
@@ -51,10 +50,10 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                 <p>{toast.message}</p>
                 <button
                   onClick={() => removeToast(toast.id)}
-                  className='flex-shrink-0 text-current opacity-70 transition-opacity hover:opacity-100'
+                  className='flex-shrink-0 rounded text-current opacity-70 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current focus-visible:ring-offset-2'
                   aria-label='إغلاق'
                 >
-                  <svg className='h-4 w-4' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
+                  <svg className='h-4 w-4' fill='none' viewBox='0 0 24 24' stroke='currentColor' aria-hidden="true">
                     <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M6 18L18 6M6 6l12 12' />
                   </svg>
                 </button>
