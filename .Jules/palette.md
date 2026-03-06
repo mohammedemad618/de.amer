@@ -1,0 +1,3 @@
+## 2024-05-18 - ARIA Sort in Data Tables
+**Learning:** For sortable data tables (`<table/>`), adding an interactive button (`<button>`) inside the table header (`<th>`) to trigger sorting is a common pattern. However, screen readers will not announce the sorted state if the attribute isn't on the parent `<th>` cell.
+**Action:** Always place the `aria-sort` attribute (with values `'ascending'`, `'descending'`, or `'none'`) directly on the `<th>` element rather than the interactive button inside it. Ensure you dynamically compute this value based on the current sorting field and direction state.
