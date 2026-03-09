@@ -1,0 +1,3 @@
+## 2024-05-24 - Password Toggle RTL Spacing and Form Content Models
+**Learning:** When building reusable input components (like PasswordInput with a visibility toggle) in an RTL environment, physical properties like `pr-10` break spacing. Additionally, nesting an input with an interactive button inside a `<label>` violates HTML content models and degrades screen reader experience.
+**Action:** Always use logical properties (`pe-10`) for padding elements with end-aligned icons. Always decouple `<label>` from the input container and link them using `htmlFor` when the input container includes other interactive elements.
