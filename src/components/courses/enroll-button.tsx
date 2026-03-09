@@ -44,8 +44,8 @@ export function EnrollButton({ courseId }: { courseId: string }) {
 
   return (
     <div className='space-y-2'>
-      <Button onClick={handleEnroll} disabled={loading}>
-        {loading ? 'جارٍ التسجيل...' : 'سجّل في الدورة'}
+      <Button onClick={handleEnroll} isLoading={loading}>
+        سجّل في الدورة
       </Button>
       {message ? <p className='text-sm text-neutral-600'>{message}</p> : null}
     </div>
