@@ -1,0 +1,3 @@
+## 2024-03-10 - Course Table Column Sorting Accessibility
+**Learning:** Data tables with sortable columns often manage their state via visually hidden logic or custom icons, failing to inform screen readers of the active sort direction. The `CourseTable` component rendered sortable `<th>` headers without an `aria-sort` state.
+**Action:** When implementing sortable data tables, explicitly add the `aria-sort` attribute to the `<th>` elements (not the internal buttons). The attribute should be conditionally set to `'ascending'`, `'descending'`, or `'none'` based on the current sort field and direction.
