@@ -1,0 +1,3 @@
+## 2024-05-18 - [Add aria-sort to sortable table headers]
+**Learning:** For sortable data tables, the `aria-sort` attribute ('ascending', 'descending', or 'none') must be placed on the `<th>` element rather than the interactive `<button>` inside it to ensure screen readers correctly announce the column's sorting state.
+**Action:** When implementing sortable columns in data tables, always place the `aria-sort` attribute on the `<th>` element enclosing the button used for sorting.
