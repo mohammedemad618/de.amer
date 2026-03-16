@@ -6,7 +6,6 @@ import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { ProgressBar } from './progress-bar'
-import { cn } from '@/lib/utils/cn'
 
 type Enrollment = {
   id: string

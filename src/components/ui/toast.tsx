@@ -1,7 +1,6 @@
 'use client'
 
 import * as React from 'react'
-import { cn } from '@/lib/utils/cn'
 import { Alert } from './alert'
 
 type ToastVariant = 'success' | 'error' | 'warning' | 'info'
