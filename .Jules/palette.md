@@ -1,0 +1,3 @@
+## 2024-05-18 - [Add Screen Reader Support for Custom Progress Bars]
+**Learning:** Custom `div`-based progress bars lack semantic meaning for screen readers. Simply providing visual indicators or visible text labels is insufficient; screen readers need to understand the structural role of the element and its dynamic state.
+**Action:** When implementing custom progress bars using `div` elements, always add `role="progressbar"` to the container. Additionally, include `aria-valuenow`, `aria-valuemin`, and `aria-valuemax` to communicate the current state to assistive technologies. Any visible text labels that reduntantly convey the progress to sighted users should be hidden from screen readers using `aria-hidden="true"` to prevent duplicate announcements.
