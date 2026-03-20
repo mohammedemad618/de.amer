@@ -1,0 +1,3 @@
+## 2026-03-20 - Button isLoading prop prevents layout shift
+**Learning:** Conditionally rendering text inside buttons (e.g., 'Submit' to 'Loading...') causes layout shift and varying button widths. Keeping text constant and using an embedded spinner alongside a standardized disabled opacity (like 70% instead of 50% for readability) provides a cleaner, more stable interaction.
+**Action:** Implemented an `isLoading` prop on the `Button` component that automatically renders an inline SVG spinner and manages the `disabled` state. Refactored instances of text-swapping in auth and enrollment buttons to use this unified approach.
