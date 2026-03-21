@@ -1,0 +1,3 @@
+## 2025-03-21 - Added isLoading prop to Button component
+**Learning:** Found multiple places where we were conditionally checking a loading state to replace button children with text like "Loading...", which causes layout shift. Buttons should maintain width and give visual cue via a spinner.
+**Action:** Created `isLoading` prop in the common `Button` component, overriding `disabled` behavior. It injects a spinner SVG. `EnrollButton`, `LogoutButton`, and `ProgressUpdater` updated to use this pattern. Disabled states now correctly show an inline spinner without swapping out content, ensuring a smoother user experience.
