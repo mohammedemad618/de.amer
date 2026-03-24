@@ -1,0 +1,3 @@
+## 2024-03-24 - [Accessible Sortable Tables]
+**Learning:** For sortable data tables, the interactive `<button>` elements within `<th>` tags alone do not provide adequate context for screen readers regarding the column's sort state.
+**Action:** Always apply the `aria-sort` attribute ('ascending' or 'descending') directly to the `<th>` element rather than the interactive `<button>` inside it. Omit the attribute (or evaluate to `undefined`) for unsorted columns instead of using 'none', which is an accessibility anti-pattern. Hide visual sorting indicators (like arrows) from screen readers using `aria-hidden="true"`.
