@@ -1,0 +1,3 @@
+## 2026-01-29 - Standardized Button Loading State
+**Learning:** Native `isLoading` prop on buttons prevents inconsistent text updates and ensures correct UI state consistency while retaining accurate accessibility (via `disabled` state) and layout consistency (no shift from text length change). Radix `Slot` (used when `asChild=true`) cannot take multiple children (like `<Spinner />` and `{children}`), so native buttons must explicitly render the spinner instead of using `Slot` when handling loading states.
+**Action:** Always prefer setting an `isLoading` prop over conditionally changing button text or using an external `Spinner` alongside button text.
