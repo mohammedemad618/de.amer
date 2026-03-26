@@ -1,0 +1,3 @@
+## 2024-03-26 - [ProgressBar ARIA Accessibility]
+**Learning:** Custom 'div'-based progress bars require explicit ARIA attributes (`role="progressbar"`, `aria-valuenow`, `aria-valuemin`, `aria-valuemax`) to be announced correctly by screen readers. Furthermore, visual labels indicating the progress should be hidden using `aria-hidden="true"` to avoid redundant announcements.
+**Action:** When implementing custom progress bars or similar status indicators, always ensure they are semantically accessible by incorporating proper ARIA roles and value attributes, and hide redundant visual text from screen readers.
