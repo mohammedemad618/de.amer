@@ -1,0 +1,4 @@
+
+## 2024-03-27 - Loading Spinner and Button Consistency
+**Learning:** Radix UI's Slot component (used for `asChild` prop on buttons) does not cleanly accept multiple children (like a spinner and text nodes) without wrapping them, meaning the new `isLoading` state must be bypassed or handled very carefully for `asChild` paths. Additionally, dynamically swapping button text during loading states (e.g., from "Submit" to "Loading...") creates jarring layout shifts in RTL due to text width changes.
+**Action:** Implemented a standardized `isLoading` prop on the Button component that utilizes a reusable `Spinner` and CSS `gap` while explicitly preserving the `asChild` passthrough without the spinner to prevent Radix compilation crashes. Replaced text-swapping loading states across the app with this prop.
