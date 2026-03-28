@@ -59,8 +59,8 @@ export function ProgressUpdater({ courseId, initialProgress }: { courseId: strin
         />
         <span className='font-semibold'>{progress}%</span>
       </div>
-      <Button size='sm' onClick={handleSave} disabled={saving} className='w-full'>
-        {saving ? 'جارٍ الحفظ...' : 'حفظ التقدم'}
+      <Button size='sm' onClick={handleSave} isLoading={saving} className='w-full'>
+        حفظ التقدم
       </Button>
       {message && (
         <p className={`text-xs ${message.includes('نجاح') ? 'text-accent-green' : 'text-accent-orange'}`}>

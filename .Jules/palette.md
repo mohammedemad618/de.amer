@@ -1,0 +1,3 @@
+## 2024-06-18 - Standardize Loading State Context
+**Learning:** Using `isLoading` props on buttons instead of conditionally rendering text prevents layout shifts and provides a consistent visual experience across components. Disabled button styles required higher opacity (70% instead of 50%) for sufficient text contrast. Additionally, spacing around standard spinners should use gap on `inline-flex` for correct RTL handling.
+**Action:** When adding async interaction states to buttons, always leverage the newly unified `isLoading` prop instead of manually changing the text to "Loading...", and rely on default `gap-2` for proper directional spacing.
