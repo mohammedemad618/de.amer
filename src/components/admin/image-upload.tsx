@@ -120,9 +120,9 @@ export function ImageUpload({ value, onChange, type = 'course', label = 'صور�
               variant='outline'
               size='sm'
               onClick={() => fileInputRef.current?.click()}
-              disabled={uploading}
+              isLoading={uploading}
             >
-              {uploading ? 'جاري الرفع...' : 'تغيير الصورة'}
+              تغيير الصورة
             </Button>
             <Button
               type='button'
