@@ -1,0 +1,3 @@
+## 2024-03-29 - [Loading State Alignment]
+**Learning:** Hardcoded loading text strings inside standard Buttons cause layout shift and lack visual consistency, making standard interactions feel clunky across the app. Combining an inline, visually-hidden state (`opacity-0` or `invisible`) with a centered absolute spinner allows the Button to maintain exact original width, preventing jank when transitioning from idle to loading.
+**Action:** Use an `isLoading` boolean prop natively on the standard `Button` component, which replaces `children` with an accessible `<Spinner />` and safely disables the Button with `opacity-70`.
