@@ -31,9 +31,16 @@ export function ProgressBar({
   const clampedValue = Math.min(100, Math.max(0, value))
 
   return (
-    <div className={cn('w-full space-y-1', className)}>
+    <div
+      className={cn('w-full space-y-1', className)}
+      role="progressbar"
+      aria-label="التقدم"
+      aria-valuenow={clampedValue}
+      aria-valuemin={0}
+      aria-valuemax={100}
+    >
       {showLabel && (
-        <div className='flex items-center justify-between text-xs'>
+        <div className='flex items-center justify-between text-xs' aria-hidden="true">
           <span className='font-semibold text-neutral-700'>التقدم</span>
           <span className='text-neutral-500'>{clampedValue}%</span>
         </div>
