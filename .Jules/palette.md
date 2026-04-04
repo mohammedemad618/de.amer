@@ -1,0 +1,3 @@
+## 2024-05-01 - [ARIA Expandable Content Strategy]
+**Learning:** React conditional rendering completely removes elements from the DOM. If you use `aria-controls` on a toggle button pointing to conditionally rendered content, the screen reader will throw a "target missing" error when the content is closed.
+**Action:** Instead of `{isExpanded && <div id="content">...</div>}`, always render the container with the ID and toggle visibility via CSS: `<div id="content" className={cn(!isExpanded && 'hidden')}>...</div>`. This ensures the `aria-controls` relationship remains unbroken regardless of state.
