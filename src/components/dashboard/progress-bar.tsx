@@ -38,7 +38,14 @@ export function ProgressBar({
           <span className='text-neutral-500'>{clampedValue}%</span>
         </div>
       )}
-      <div className={cn('w-full rounded-full bg-neutral-200', sizeClasses[size])}>
+      <div
+        className={cn('w-full rounded-full bg-neutral-200', sizeClasses[size])}
+        role='progressbar'
+        aria-valuenow={clampedValue}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-label={!showLabel ? 'التقدم' : undefined}
+      >
         <div
           className={cn(
             'h-full rounded-full transition-all duration-500 ease-out',
