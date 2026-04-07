@@ -31,7 +31,7 @@ export function Button({ className, variant = 'primary', size = 'md', asChild = 
   return (
     <Component
       className={cn(
-        'inline-flex items-center justify-center rounded-xl font-semibold transition focus-ring disabled:cursor-not-allowed disabled:opacity-50',
+        'inline-flex items-center justify-center rounded-xl font-semibold transition focus-ring disabled:cursor-not-allowed disabled:opacity-70',
         variantClasses[variant],
         sizeClasses[size],
         className
