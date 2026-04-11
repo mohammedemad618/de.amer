@@ -910,32 +910,36 @@ export function SettingsClient() {
           </div>
           <div className='flex gap-2'>
             {/* View Mode Toggle */}
-            <div className='flex rounded-xl border border-neutral-300 bg-white p-1'>
+            <div role="group" aria-label="طريقة العرض" className='flex rounded-xl border border-neutral-300 bg-white p-1'>
               <button
                 onClick={() => setViewMode('grid')}
                 className={cn(
-                  'rounded-lg px-3 py-2 text-sm font-semibold transition-all',
+                  'rounded-lg px-3 py-2 text-sm font-semibold transition-all focus-ring',
                   viewMode === 'grid'
                     ? 'bg-primary text-white shadow-sm'
                     : 'text-neutral-600 hover:bg-neutral-50'
                 )}
+                aria-label='عرض شبكي'
                 title='عرض شبكي'
+                aria-pressed={viewMode === 'grid'}
               >
-                <svg className='h-5 w-5' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
+                <svg aria-hidden="true" className='h-5 w-5' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
                   <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z' />
                 </svg>
               </button>
               <button
                 onClick={() => setViewMode('list')}
                 className={cn(
-                  'rounded-lg px-3 py-2 text-sm font-semibold transition-all',
+                  'rounded-lg px-3 py-2 text-sm font-semibold transition-all focus-ring',
                   viewMode === 'list'
                     ? 'bg-primary text-white shadow-sm'
                     : 'text-neutral-600 hover:bg-neutral-50'
                 )}
+                aria-label='عرض قائمة'
                 title='عرض قائمة'
+                aria-pressed={viewMode === 'list'}
               >
-                <svg className='h-5 w-5' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
+                <svg aria-hidden="true" className='h-5 w-5' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
                   <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M4 6h16M4 12h16M4 18h16' />
                 </svg>
               </button>
@@ -1175,15 +1179,17 @@ export function SettingsClient() {
                             handleDelete(setting.key)
                           }}
                           disabled={deleting[setting.key]}
-                          className='flex-shrink-0 text-red-600 hover:bg-red-50 hover:text-red-700'
+                          className='flex-shrink-0 text-red-600 hover:bg-red-50 hover:text-red-700 focus-ring'
+                          aria-label='حذف الإعداد'
+                          title='حذف الإعداد'
                         >
                           {deleting[setting.key] ? (
-                            <svg className='h-4 w-4 animate-spin' fill='none' viewBox='0 0 24 24'>
+                            <svg aria-hidden="true" className='h-4 w-4 animate-spin' fill='none' viewBox='0 0 24 24'>
                               <circle className='opacity-25' cx='12' cy='12' r='10' stroke='currentColor' strokeWidth='4' />
                               <path className='opacity-75' fill='currentColor' d='M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z' />
                             </svg>
                           ) : (
-                            <svg className='h-4 w-4' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
+                            <svg aria-hidden="true" className='h-4 w-4' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
                               <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16' />
                             </svg>
                           )}
@@ -1525,15 +1531,17 @@ export function SettingsClient() {
                             variant='ghost'
                             onClick={() => handleDelete(setting.key)}
                             disabled={deleting[setting.key]}
-                            className='flex-shrink-0 text-red-600 hover:bg-red-50 hover:text-red-700'
+                            className='flex-shrink-0 text-red-600 hover:bg-red-50 hover:text-red-700 focus-ring'
+                            aria-label='حذف الإعداد'
+                            title='حذف الإعداد'
                           >
                             {deleting[setting.key] ? (
-                              <svg className='h-4 w-4 animate-spin' fill='none' viewBox='0 0 24 24'>
+                              <svg aria-hidden="true" className='h-4 w-4 animate-spin' fill='none' viewBox='0 0 24 24'>
                                 <circle className='opacity-25' cx='12' cy='12' r='10' stroke='currentColor' strokeWidth='4' />
                                 <path className='opacity-75' fill='currentColor' d='M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z' />
                               </svg>
                             ) : (
-                              <svg className='h-4 w-4' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
+                              <svg aria-hidden="true" className='h-4 w-4' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
                                 <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16' />
                               </svg>
                             )}
