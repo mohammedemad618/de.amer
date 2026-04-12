@@ -910,7 +910,7 @@ export function SettingsClient() {
           </div>
           <div className='flex gap-2'>
             {/* View Mode Toggle */}
-            <div className='flex rounded-xl border border-neutral-300 bg-white p-1'>
+            <div className='flex rounded-xl border border-neutral-300 bg-white p-1' role='group' aria-label='طريقة العرض'>
               <button
                 onClick={() => setViewMode('grid')}
                 className={cn(
@@ -919,6 +919,8 @@ export function SettingsClient() {
                     ? 'bg-primary text-white shadow-sm'
                     : 'text-neutral-600 hover:bg-neutral-50'
                 )}
+                aria-pressed={viewMode === 'grid'}
+                aria-label='عرض شبكي'
                 title='عرض شبكي'
               >
                 <svg className='h-5 w-5' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
@@ -933,6 +935,8 @@ export function SettingsClient() {
                     ? 'bg-primary text-white shadow-sm'
                     : 'text-neutral-600 hover:bg-neutral-50'
                 )}
+                aria-pressed={viewMode === 'list'}
+                aria-label='عرض قائمة'
                 title='عرض قائمة'
               >
                 <svg className='h-5 w-5' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
