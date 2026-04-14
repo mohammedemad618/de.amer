@@ -1,0 +1,3 @@
+## 2024-05-24 - Semantic Sort Table Header Accessibility
+**Learning:** For sortable data tables, the `aria-sort` attribute ('ascending', 'descending', or 'none'/undefined) must be placed directly on the `<th>` element representing the column header, rather than on any interactive child elements (like a `<button>`) within the header. Using 'none' for unsorted columns is an accessibility anti-pattern; instead, the `aria-sort` attribute should be omitted entirely or evaluate to `undefined`.
+**Action:** When creating or modifying sortable tables, ensure the parent `<th>` handles the sort state description via `aria-sort={isSorted ? direction : undefined}` while preserving the click event on the inner interactive element.
