@@ -1,0 +1,3 @@
+## 2024-04-15 - Icon-only Toggle Groups Accessibility
+**Learning:** Icon-only toggle buttons (like view mode switchers) often lack semantic grouping and accessible names for assistive technologies. Simply adding `title` attributes is insufficient for screen readers. Furthermore, grouping them without a semantic `role="group"` misses an opportunity to communicate the relationship between the toggles.
+**Action:** Always wrap related toggle buttons in a container with `role='group'` and a descriptive `aria-label`. Ensure each button has its own `aria-label` and accurately reflects its active state using `aria-pressed={isActive}`.

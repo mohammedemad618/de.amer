@@ -910,7 +910,7 @@ export function SettingsClient() {
           </div>
           <div className='flex gap-2'>
             {/* View Mode Toggle */}
-            <div className='flex rounded-xl border border-neutral-300 bg-white p-1'>
+            <div className='flex rounded-xl border border-neutral-300 bg-white p-1' role='group' aria-label='طريقة العرض'>
               <button
                 onClick={() => setViewMode('grid')}
                 className={cn(
@@ -920,6 +920,8 @@ export function SettingsClient() {
                     : 'text-neutral-600 hover:bg-neutral-50'
                 )}
                 title='عرض شبكي'
+                aria-label='عرض شبكي'
+                aria-pressed={viewMode === 'grid'}
               >
                 <svg className='h-5 w-5' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
                   <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z' />
@@ -934,6 +936,8 @@ export function SettingsClient() {
                     : 'text-neutral-600 hover:bg-neutral-50'
                 )}
                 title='عرض قائمة'
+                aria-label='عرض قائمة'
+                aria-pressed={viewMode === 'list'}
               >
                 <svg className='h-5 w-5' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
                   <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M4 6h16M4 12h16M4 18h16' />
@@ -1193,12 +1197,12 @@ export function SettingsClient() {
 
                     {/* Description */}
                     {description && isExpanded && (
-                      <p className='mb-4 text-sm leading-relaxed text-neutral-600'>{description}</p>
+                      <p id={`setting-details-${setting.key}`} className='mb-4 text-sm leading-relaxed text-neutral-600'>{description}</p>
                     )}
 
                     {/* Code Key */}
                     {isExpanded && (
-                      <div className='mb-4 rounded-lg bg-neutral-50 p-2'>
+                      <div id={!description ? `setting-details-${setting.key}` : undefined} className='mb-4 rounded-lg bg-neutral-50 p-2'>
                         <code className='text-xs text-neutral-600 font-mono'>{setting.key}</code>
                       </div>
                     )}
@@ -1341,33 +1345,20 @@ export function SettingsClient() {
                     )}
 
                     {/* Expand/Collapse Button */}
-                    {!isExpanded ? (
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation()
-                          toggleExpanded(setting.key)
-                        }}
-                        className='mt-4 flex w-full items-center justify-center gap-2 rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-2 text-sm font-semibold text-neutral-700 transition hover:bg-neutral-100'
-                      >
-                        <svg className='h-4 w-4' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
-                          <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M19 9l-7 7-7-7' />
-                        </svg>
-                        عرض التفاصيل
-                      </button>
-                    ) : (
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation()
-                          toggleExpanded(setting.key)
-                        }}
-                        className='mt-4 flex w-full items-center justify-center gap-2 rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-2 text-sm font-semibold text-neutral-700 transition hover:bg-neutral-100'
-                      >
-                        <svg className='h-4 w-4' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
-                          <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M5 15l7-7 7 7' />
-                        </svg>
-                        إخفاء التفاصيل
-                      </button>
-                    )}
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        toggleExpanded(setting.key)
+                      }}
+                      className='mt-4 flex w-full items-center justify-center gap-2 rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-2 text-sm font-semibold text-neutral-700 transition hover:bg-neutral-100'
+                      aria-expanded={isExpanded}
+                      aria-controls={`setting-details-${setting.key}`}
+                    >
+                      <svg className='h-4 w-4' fill='none' viewBox='0 0 24 24' stroke='currentColor' aria-hidden='true'>
+                        <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d={!isExpanded ? 'M19 9l-7 7-7-7' : 'M5 15l7-7 7 7'} />
+                      </svg>
+                      {!isExpanded ? 'عرض التفاصيل' : 'إخفاء التفاصيل'}
+                    </button>
                   </div>
                   </Card>
                 )
