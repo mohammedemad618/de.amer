@@ -1,0 +1,3 @@
+## 2025-02-24 - Grouping toggle buttons for accessibility
+**Learning:** When implementing grouped toggle buttons (e.g., view mode switches), wrapping them in a container with `role='group'` and an appropriate `aria-label` provides necessary semantic context for screen readers to understand the buttons' relationship. Using `aria-pressed` on the buttons accurately reflects their active toggle state.
+**Action:** Always wrap related toggle buttons in a `role='group'` container with an `aria-label`, and use `aria-pressed` to indicate their active state, while hiding decorative SVGs with `aria-hidden='true'`.
