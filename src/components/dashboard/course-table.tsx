@@ -6,7 +6,6 @@ import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { ProgressBar } from './progress-bar'
-import { cn } from '@/lib/utils/cn'
 
 type Enrollment = {
   id: string
@@ -138,37 +137,49 @@ export function CourseTable({ enrollments }: CourseTableProps) {
         <table className='w-full'>
           <thead className='bg-neutral-50'>
             <tr>
-              <th className='px-4 py-3 text-right text-xs font-semibold text-neutral-600'>
+              <th
+                className='px-4 py-3 text-right text-xs font-semibold text-neutral-600'
+                aria-sort={sortField === 'title' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : undefined}
+              >
                 <button
                   onClick={() => handleSort('title')}
-                  className='flex items-center gap-1 hover:text-primary'
+                  className='focus-ring flex items-center gap-1 rounded hover:text-primary'
                 >
                   الدورة
                   {sortField === 'title' && (sortDirection === 'asc' ? ' ↑' : ' ↓')}
                 </button>
               </th>
-              <th className='px-4 py-3 text-right text-xs font-semibold text-neutral-600'>
+              <th
+                className='px-4 py-3 text-right text-xs font-semibold text-neutral-600'
+                aria-sort={sortField === 'category' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : undefined}
+              >
                 <button
                   onClick={() => handleSort('category')}
-                  className='flex items-center gap-1 hover:text-primary'
+                  className='focus-ring flex items-center gap-1 rounded hover:text-primary'
                 >
                   الفئة
                   {sortField === 'category' && (sortDirection === 'asc' ? ' ↑' : ' ↓')}
                 </button>
               </th>
-              <th className='px-4 py-3 text-right text-xs font-semibold text-neutral-600'>
+              <th
+                className='px-4 py-3 text-right text-xs font-semibold text-neutral-600'
+                aria-sort={sortField === 'progress' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : undefined}
+              >
                 <button
                   onClick={() => handleSort('progress')}
-                  className='flex items-center gap-1 hover:text-primary'
+                  className='focus-ring flex items-center gap-1 rounded hover:text-primary'
                 >
                   التقدم
                   {sortField === 'progress' && (sortDirection === 'asc' ? ' ↑' : ' ↓')}
                 </button>
               </th>
-              <th className='px-4 py-3 text-right text-xs font-semibold text-neutral-600'>
+              <th
+                className='px-4 py-3 text-right text-xs font-semibold text-neutral-600'
+                aria-sort={sortField === 'updated' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : undefined}
+              >
                 <button
                   onClick={() => handleSort('updated')}
-                  className='flex items-center gap-1 hover:text-primary'
+                  className='focus-ring flex items-center gap-1 rounded hover:text-primary'
                 >
                   آخر تحديث
                   {sortField === 'updated' && (sortDirection === 'asc' ? ' ↑' : ' ↓')}
