@@ -58,13 +58,13 @@ export function CoursesClient({ courses, currency = 'USD' }: { courses: CourseSu
     <div className='space-y-8'>
       <Filters filters={filters} onChange={setFilters} />
       <div className='flex flex-wrap items-center justify-between gap-3'>
-        <p className='text-sm text-neutral-600'>عدد الدورات: {filteredCourses.length}</p>
+        <p className='text-sm text-neutral-600' aria-live='polite' aria-atomic='true'>عدد الدورات: {filteredCourses.length}</p>
         <Button variant='ghost' size='sm' onClick={() => setFilters(initialFilters)}>
           إعادة تعيين الفلاتر
         </Button>
       </div>
       {filteredCourses.length === 0 ? (
-        <div className='grid items-center gap-6 rounded-2xl border border-dashed border-neutral-300 bg-white/60 p-8 md:grid-cols-[1.1fr_0.9fr]'>
+        <div className='grid items-center gap-6 rounded-2xl border border-dashed border-neutral-300 bg-white/60 p-8 md:grid-cols-[1.1fr_0.9fr]' role='status' aria-live='polite'>
           <div className='space-y-3'>
             <p className='text-base font-semibold text-neutral-800'>لا توجد دورات مطابقة لهذه الفلاتر حالياً.</p>
             <p className='text-sm text-neutral-600'>جرّب تعديل الفلاتر أو تواصل معنا لمساعدتك في اختيار المسار المناسب.</p>
