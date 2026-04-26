@@ -1,0 +1,3 @@
+## 2024-04-26 - Add proper ARIA attributes to data tables and filter groups
+**Learning:** For sortable data tables, the `aria-sort` attribute ('ascending' or 'descending') must be placed on the `<th>` element rather than the interactive `<button>` inside it. Do not use 'none' for unsorted columns as it is an accessibility anti-pattern. Additionally, grouped toggle buttons (like filter chips) should be wrapped in a container with `role='group'` and an appropriate `aria-label`, and use `aria-pressed` for active state.
+**Action:** Always apply `aria-sort` to table headers and `aria-pressed` / `role="group"` to filter button sets to improve semantic screen reader support.
