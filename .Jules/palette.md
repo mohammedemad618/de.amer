@@ -1,0 +1,3 @@
+## 2024-04-28 - View Mode Toggle Accessibility
+**Learning:** Grouped icon-only view mode toggles in this app often lack `role="group"`, `aria-label` for both the container and the buttons, and `aria-pressed` for the active state. They currently only rely on the `title` attribute which is insufficient for screen readers.
+**Action:** Always wrap grouped toggle buttons in a `div` with `role="group"` and `aria-label`. Apply `aria-label` and `aria-pressed={isActive}` to the individual buttons to provide proper semantic context and state information to assistive technologies. Add `aria-hidden="true"` to decorative SVGs inside these buttons.
