@@ -1,0 +1,3 @@
+## 2024-04-29 - View Mode Toggle Accessibility Insight
+**Learning:** Found an accessibility issue pattern in the app where groups of mutually exclusive toggle buttons lack semantic grouping (`role="group"`) and active state indications (`aria-pressed`). This makes it difficult for screen reader users to understand the relationship between the buttons and their current state.
+**Action:** Always wrap groups of related toggle buttons in a container with `role="group"` and an appropriate `aria-label`. Use `aria-pressed` on the individual buttons to clearly communicate their active/inactive state to assistive technologies.
