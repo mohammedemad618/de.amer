@@ -1,0 +1,3 @@
+## 2024-04-29 - Course Table Accessibility
+**Learning:** React data tables with sortable columns often have accessibility anti-patterns where interactive sorting buttons are placed inside table headers (`<th>`) without correctly communicating the sort state, and search inputs lack labels. Dynamic empty states also need explicit ARIA announcements for screen readers.
+**Action:** Always add `aria-sort` directly to the `<th>` (not the nested button), group filter buttons with `role="group"` and `aria-pressed`, ensure text inputs have `aria-label` when using placeholders, and use `aria-live="polite"` for empty state table rows to ensure filter changes are announced.
