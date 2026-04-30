@@ -1,0 +1,3 @@
+## 2024-04-30 - Accessible Data Tables and Dynamic Filtering
+**Learning:** In Arabic/RTL applications with sortable dynamic tables, screen reader users often miss the sort state or empty search states when relying purely on visual cues or simple placeholders. `placeholder` attributes alone are insufficient for accessible naming. Also, table header buttons need `aria-sort` on the parent `<th>`, not the button itself.
+**Action:** Always add explicit `aria-label`s to search inputs even if a placeholder exists. Always place `aria-sort` ('ascending' or 'descending') on the `<th>` of sortable columns. Ensure dynamic "no results" empty states are wrapped in `aria-live="polite" aria-atomic="true"` containers so the UI immediately announces changes to filter results.
