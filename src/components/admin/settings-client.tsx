@@ -896,13 +896,14 @@ export function SettingsClient() {
         <div className='flex flex-col gap-4 md:flex-row md:items-center md:justify-between'>
           <div className='flex-1 relative'>
             <div className='absolute right-4 top-1/2 -translate-y-1/2 text-neutral-400'>
-              <svg className='h-5 w-5' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
+              <svg className='h-5 w-5' aria-hidden='true' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
                 <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z' />
               </svg>
             </div>
             <Input
               type='text'
               placeholder='ابحث في الإعدادات...'
+              aria-label='ابحث في الإعدادات'
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className='w-full pr-12 bg-white border-neutral-300 focus:border-primary focus:ring-2 focus:ring-primary/20'
@@ -910,7 +911,7 @@ export function SettingsClient() {
           </div>
           <div className='flex gap-2'>
             {/* View Mode Toggle */}
-            <div className='flex rounded-xl border border-neutral-300 bg-white p-1'>
+            <div className='flex rounded-xl border border-neutral-300 bg-white p-1' role='group' aria-label='خيارات العرض'>
               <button
                 onClick={() => setViewMode('grid')}
                 className={cn(
@@ -920,8 +921,10 @@ export function SettingsClient() {
                     : 'text-neutral-600 hover:bg-neutral-50'
                 )}
                 title='عرض شبكي'
+                aria-label='عرض شبكي'
+                aria-pressed={viewMode === 'grid'}
               >
-                <svg className='h-5 w-5' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
+                <svg className='h-5 w-5' aria-hidden='true' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
                   <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z' />
                 </svg>
               </button>
@@ -934,8 +937,10 @@ export function SettingsClient() {
                     : 'text-neutral-600 hover:bg-neutral-50'
                 )}
                 title='عرض قائمة'
+                aria-label='عرض قائمة'
+                aria-pressed={viewMode === 'list'}
               >
-                <svg className='h-5 w-5' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
+                <svg className='h-5 w-5' aria-hidden='true' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
                   <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M4 6h16M4 12h16M4 18h16' />
                 </svg>
               </button>

@@ -1,0 +1,3 @@
+## 2026-04-30 - Accessible Toggle Groups and Form Inputs
+**Learning:** Icon-only toggle buttons and input fields require explicit accessible naming. Visual placeholders or generic icons are insufficient for screen readers. Grouping related toggle buttons semantically provides better context.
+**Action:** Always wrap grouped toggle buttons in a container with `role="group"` and an `aria-label`. Ensure each button uses `aria-pressed` to denote its state, has an explicit `aria-label`, and hides decorative SVGs with `aria-hidden="true"`. Apply `aria-label` to inputs even when placeholders are present.
