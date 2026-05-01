@@ -1,0 +1,3 @@
+## 2024-05-01 - Add ARIA Labels and State to Filters and Inputs
+**Learning:** For dynamic client-side filtering and sorting, assistive technologies need semantic relationships. Filter buttons should use `aria-pressed` to reflect active state. The search input requires an `aria-label` when only a visual placeholder is provided. Sortable table columns need `aria-sort` on the headers rather than sorting buttons.
+**Action:** When implementing filter groups or search inputs, always add `aria-pressed` for the active filter and `aria-label` for inputs without explicit labels. Use `aria-sort` on `<th>` elements for sortable columns.
