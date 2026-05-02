@@ -910,7 +910,7 @@ export function SettingsClient() {
           </div>
           <div className='flex gap-2'>
             {/* View Mode Toggle */}
-            <div className='flex rounded-xl border border-neutral-300 bg-white p-1'>
+            <div className='flex rounded-xl border border-neutral-300 bg-white p-1' role='group' aria-label='طريقة العرض'>
               <button
                 onClick={() => setViewMode('grid')}
                 className={cn(
@@ -920,6 +920,8 @@ export function SettingsClient() {
                     : 'text-neutral-600 hover:bg-neutral-50'
                 )}
                 title='عرض شبكي'
+                aria-label='عرض شبكي'
+                aria-pressed={viewMode === 'grid'}
               >
                 <svg className='h-5 w-5' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
                   <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z' />
@@ -934,6 +936,8 @@ export function SettingsClient() {
                     : 'text-neutral-600 hover:bg-neutral-50'
                 )}
                 title='عرض قائمة'
+                aria-label='عرض قائمة'
+                aria-pressed={viewMode === 'list'}
               >
                 <svg className='h-5 w-5' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
                   <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M4 6h16M4 12h16M4 18h16' />
@@ -1191,23 +1195,21 @@ export function SettingsClient() {
                       )}
                     </div>
 
+                    <div id={`setting-details-${setting.key}`} className={cn('space-y-4 transition-all', !isExpanded && 'hidden')}>
                     {/* Description */}
-                    {description && isExpanded && (
+                    {description && (
                       <p className='mb-4 text-sm leading-relaxed text-neutral-600'>{description}</p>
                     )}
 
                     {/* Code Key */}
-                    {isExpanded && (
-                      <div className='mb-4 rounded-lg bg-neutral-50 p-2'>
-                        <code className='text-xs text-neutral-600 font-mono'>{setting.key}</code>
-                      </div>
-                    )}
+                    <div className='mb-4 rounded-lg bg-neutral-50 p-2'>
+                      <code className='text-xs text-neutral-600 font-mono'>{setting.key}</code>
+                    </div>
 
                     {/* Value Input/Display */}
-                    {isExpanded && (
-                      <div className='space-y-3' onClick={(e) => e.stopPropagation()}>
-                        {setting.type === 'boolean' ? (
-                          <div className='flex items-center gap-4 rounded-lg bg-neutral-50 p-4'>
+                    <div className='space-y-3' onClick={(e) => e.stopPropagation()}>
+                      {setting.type === 'boolean' ? (
+                        <div className='flex items-center gap-4 rounded-lg bg-neutral-50 p-4'>
                             <label className='flex cursor-pointer items-center gap-3'>
                               <div className='relative'>
                                 <input
@@ -1320,25 +1322,25 @@ export function SettingsClient() {
                               )}
                             </Button>
                           </div>
-                        )}
+                      )}
 
-                        {/* Last Updated */}
-                        {existingSetting && (
-                          <div className='mt-4 rounded-lg bg-neutral-50 p-3'>
-                            <p className='text-xs text-neutral-500'>
-                              <span className='font-semibold'>آخر تحديث:</span>{' '}
-                              {new Date(existingSetting.updatedAt).toLocaleDateString('ar-SA', {
-                                year: 'numeric',
-                                month: 'long',
-                                day: 'numeric',
-                                hour: '2-digit',
-                                minute: '2-digit'
-                              })}
-                            </p>
-                          </div>
-                        )}
-                      </div>
-                    )}
+                      {/* Last Updated */}
+                      {existingSetting && (
+                        <div className='mt-4 rounded-lg bg-neutral-50 p-3'>
+                          <p className='text-xs text-neutral-500'>
+                            <span className='font-semibold'>آخر تحديث:</span>{' '}
+                            {new Date(existingSetting.updatedAt).toLocaleDateString('ar-SA', {
+                              year: 'numeric',
+                              month: 'long',
+                              day: 'numeric',
+                              hour: '2-digit',
+                              minute: '2-digit'
+                            })}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                    </div>
 
                     {/* Expand/Collapse Button */}
                     {!isExpanded ? (
@@ -1348,6 +1350,8 @@ export function SettingsClient() {
                           toggleExpanded(setting.key)
                         }}
                         className='mt-4 flex w-full items-center justify-center gap-2 rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-2 text-sm font-semibold text-neutral-700 transition hover:bg-neutral-100'
+                        aria-expanded={false}
+                        aria-controls={`setting-details-${setting.key}`}
                       >
                         <svg className='h-4 w-4' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
                           <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M19 9l-7 7-7-7' />
@@ -1361,6 +1365,8 @@ export function SettingsClient() {
                           toggleExpanded(setting.key)
                         }}
                         className='mt-4 flex w-full items-center justify-center gap-2 rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-2 text-sm font-semibold text-neutral-700 transition hover:bg-neutral-100'
+                        aria-expanded={true}
+                        aria-controls={`setting-details-${setting.key}`}
                       >
                         <svg className='h-4 w-4' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
                           <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M5 15l7-7 7 7' />

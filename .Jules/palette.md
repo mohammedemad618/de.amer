@@ -1,0 +1,3 @@
+## 2024-05-02 - Expand/Collapse Accessibility
+**Learning:** Found an accessibility issue in the admin settings component. The "Expand/Collapse" buttons used for revealing setting details do not use the `aria-expanded` and `aria-controls` attributes, which are essential for screen reader users to understand the state of the collapsible content. Furthermore, the `viewMode` toggle buttons are not wrapped in a `role="group"` and miss `aria-pressed` to indicate which view is currently active.
+**Action:** Always add `aria-expanded` and `aria-controls` to disclosure/accordion toggle buttons, and wrap grouped toggle buttons in a container with `role="group"` while using `aria-pressed` to indicate their state.
