@@ -1,0 +1,3 @@
+## 2026-05-02 - Accessible Progress Bar Component
+**Learning:** Custom `div`-based progress bars require explicit ARIA attributes (`role="progressbar"`, `aria-valuenow`, `aria-valuemin`, `aria-valuemax`) on the main container to be understood by screen readers, and inner visual elements should be hidden with `aria-hidden="true"` to prevent redundant or confusing announcements.
+**Action:** When creating or reviewing custom progress indicators, always ensure the main wrapper has the `progressbar` role and appropriate value attributes, while hiding the decorative/visual track elements from assistive technologies.
