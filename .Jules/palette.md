@@ -1,0 +1,3 @@
+## 2024-03-20 - Sortable Table and Stateful UI Accessibility
+**Learning:** Sortable data tables require `aria-sort` attributes on the `<th>` elements (not the nested buttons) to properly announce sorting state to screen readers. Grouped stateful UI elements like filter buttons need `role="group"`, an `aria-label` for context, and `aria-pressed` on the buttons to indicate their active state. Empty states dynamically updated by search filters must use `aria-live="polite"` to announce when no results are found.
+**Action:** Always verify that complex interactive components like sortable tables, stateful filters, and dynamic empty states include the appropriate ARIA attributes for full screen reader support.
