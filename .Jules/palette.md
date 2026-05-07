@@ -1,0 +1,3 @@
+## 2024-05-08 - Accessible Data Tables & Filtering
+**Learning:** For sortable data tables, screen readers expect the `aria-sort` attribute on the `<th>` rather than the interactive `<button>` inside it. Additionally, search inputs without visual labels need `aria-label`, and dynamic filtering empty states need `aria-live="polite"` and `aria-atomic="true"` to announce when search yields no results.
+**Action:** When creating sortable tables or filterable lists, place `aria-sort` on the `<th>` (avoiding 'none'), provide `aria-label` for placeholder-only inputs, and use `aria-live` regions for dynamic content changes.
