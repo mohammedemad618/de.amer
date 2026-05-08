@@ -1,0 +1,3 @@
+## 2024-05-08 - Accessible Filter Groups and Search Inputs
+**Learning:** Stateful UI elements like filter toggle buttons must be wrapped in a container with role='group' and an aria-label to provide semantic context. Additionally, they must use the aria-pressed attribute to accurately convey their active state to screen readers. Search inputs relying only on visual placeholders also require an explicit aria-label.
+**Action:** Always wrap grouped filter buttons in a role='group' container, apply aria-pressed to the buttons, and ensure icon/placeholder-only inputs have an explicit aria-label.
