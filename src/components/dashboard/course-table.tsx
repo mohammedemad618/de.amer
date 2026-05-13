@@ -126,6 +126,7 @@ export function CourseTable({ enrollments }: CourseTableProps) {
           <input
             type='text'
             placeholder='بحث في الدورات...'
+            aria-label='بحث في الدورات'
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className='rounded-lg border border-neutral-200 bg-white px-3 py-2 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20'
@@ -138,7 +139,10 @@ export function CourseTable({ enrollments }: CourseTableProps) {
         <table className='w-full'>
           <thead className='bg-neutral-50'>
             <tr>
-              <th className='px-4 py-3 text-right text-xs font-semibold text-neutral-600'>
+              <th
+                className='px-4 py-3 text-right text-xs font-semibold text-neutral-600'
+                aria-sort={sortField === 'title' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : undefined}
+              >
                 <button
                   onClick={() => handleSort('title')}
                   className='flex items-center gap-1 hover:text-primary'
@@ -147,7 +151,10 @@ export function CourseTable({ enrollments }: CourseTableProps) {
                   {sortField === 'title' && (sortDirection === 'asc' ? ' ↑' : ' ↓')}
                 </button>
               </th>
-              <th className='px-4 py-3 text-right text-xs font-semibold text-neutral-600'>
+              <th
+                className='px-4 py-3 text-right text-xs font-semibold text-neutral-600'
+                aria-sort={sortField === 'category' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : undefined}
+              >
                 <button
                   onClick={() => handleSort('category')}
                   className='flex items-center gap-1 hover:text-primary'
@@ -156,7 +163,10 @@ export function CourseTable({ enrollments }: CourseTableProps) {
                   {sortField === 'category' && (sortDirection === 'asc' ? ' ↑' : ' ↓')}
                 </button>
               </th>
-              <th className='px-4 py-3 text-right text-xs font-semibold text-neutral-600'>
+              <th
+                className='px-4 py-3 text-right text-xs font-semibold text-neutral-600'
+                aria-sort={sortField === 'progress' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : undefined}
+              >
                 <button
                   onClick={() => handleSort('progress')}
                   className='flex items-center gap-1 hover:text-primary'
@@ -165,7 +175,10 @@ export function CourseTable({ enrollments }: CourseTableProps) {
                   {sortField === 'progress' && (sortDirection === 'asc' ? ' ↑' : ' ↓')}
                 </button>
               </th>
-              <th className='px-4 py-3 text-right text-xs font-semibold text-neutral-600'>
+              <th
+                className='px-4 py-3 text-right text-xs font-semibold text-neutral-600'
+                aria-sort={sortField === 'updated' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : undefined}
+              >
                 <button
                   onClick={() => handleSort('updated')}
                   className='flex items-center gap-1 hover:text-primary'
