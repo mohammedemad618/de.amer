@@ -1,0 +1,3 @@
+## 2024-05-15 - [Accessible Sortable Tables and Search Inputs]
+**Learning:** Found a common accessibility issue where search inputs lack an accessible name (relying only on visual placeholders) and sortable data tables omit `aria-sort` on the `<th>` elements. Screen readers require `aria-label` for placeholder-only inputs, and `aria-sort` must be placed on the `<th>` element rather than the interactive button inside it.
+**Action:** Next time, always ensure inputs without visible labels have an `aria-label`, and for sortable tables, place `aria-sort` ('ascending' or 'descending') directly on the `<th>` element, evaluating to undefined for unsorted columns.
