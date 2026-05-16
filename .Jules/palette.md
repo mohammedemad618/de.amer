@@ -1,0 +1,3 @@
+## 2024-05-16 - Accessible Grouped View Mode Toggles
+**Learning:** In Next.js client components with grouped icon-only toggle buttons (like view mode switches), relying solely on `title` attributes leaves screen reader users without semantic relationship context or active state indication. The container must use `role="group"` with an `aria-label`, each button must have an explicit `aria-label` and `aria-pressed` state mapped to the React state, and SVGs should be `aria-hidden="true"`.
+**Action:** Always wrap stateful grouped toggles in a container with `role="group"`, apply `aria-pressed` based on the active state, and ensure all SVGs in icon buttons are explicitly hidden from screen readers.
