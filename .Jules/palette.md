@@ -1,0 +1,3 @@
+## 2024-05-17 - View Mode Toggle Buttons Accessibility
+**Learning:** Grouped icon-only toggle buttons need `role="group"`, `aria-label` for both the group and individual buttons, and `aria-pressed` to communicate the active state accurately to screen readers. Relying only on visual cues or `title` tooltips makes these controls invisible or confusing to assistive tech users.
+**Action:** Always wrap related toggle buttons in a `role="group"` container with an `aria-label`, add `aria-label` to each icon-only button alongside `title`, and use `aria-pressed={isActive}` to indicate state, while also using `aria-hidden='true'` on decorative SVG icons.
