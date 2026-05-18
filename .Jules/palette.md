@@ -1,0 +1,3 @@
+## 2024-05-18 - Improve accessibility of course table
+**Learning:** For sortable data tables, the `aria-sort` attribute ('ascending' or 'descending') must be placed on the `<th>` element rather than the interactive `<button>` inside it. Do not use 'none' for unsorted columns as it is an accessibility anti-pattern; instead, omit the attribute or evaluate to `undefined`. Also, search inputs that rely only on a visual `placeholder` must include an `aria-label` for screen reader users.
+**Action:** Always add `aria-sort` on `<th>` elements for sortable columns, and ensure inputs have proper labels (either `<label>` or `aria-label`).
