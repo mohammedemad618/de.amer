@@ -11,6 +11,7 @@ import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { MedicalIllustration } from '@/components/illustrations/medical-illustration'
 import { Reveal } from '@/components/ui/reveal'
+import { Spinner } from '@/components/ui/spinner'
 
 const schema = z.object({
   email: z.string().email('البريد الإلكتروني غير صالح'),
@@ -192,7 +193,8 @@ export default function LoginPage() {
                   {serverError}
                 </p>
               ) : null}
-              <Button type='submit' disabled={isSubmitting || csrfLoading || !csrfToken}>
+              <Button type='submit' disabled={isSubmitting || csrfLoading || !csrfToken} className="gap-2">
+                {csrfLoading || isSubmitting ? <Spinner className="h-4 w-4" /> : null}
                 {csrfLoading
                   ? 'جاري التحميل...'
                   : isSubmitting
