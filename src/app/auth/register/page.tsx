@@ -11,6 +11,7 @@ import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { MedicalIllustration } from '@/components/illustrations/medical-illustration'
 import { Reveal } from '@/components/ui/reveal'
+import { Spinner } from '@/components/ui/spinner'
 
 const schema = z.object({
   name: z.string().min(2, 'الاسم قصير جداً'),
@@ -160,7 +161,8 @@ export default function RegisterPage() {
                   {serverError}
                 </p>
               ) : null}
-              <Button type='submit' disabled={isSubmitting}>
+              <Button type='submit' disabled={isSubmitting} className="gap-2">
+                {isSubmitting ? <Spinner className="h-4 w-4" /> : null}
                 {isSubmitting ? 'جارٍ إنشاء الحساب...' : 'إنشاء الحساب'}
               </Button>
             </form>
