@@ -1,0 +1,3 @@
+## 2024-05-24 - Accessible Grouped Toggle Buttons
+**Learning:** When implementing grouped toggle buttons (e.g., view mode switches), wrapping them in a container with `role='group'` and an `aria-label` is critical. Furthermore, using `aria-pressed` effectively communicates the current active state, and decorative inline SVGs inside such buttons require `aria-hidden='true'` to avoid redundant screen reader announcements.
+**Action:** Always wrap grouped interactive UI state toggles in a `role='group'` container, explicitly mark active toggles with `aria-pressed={isActive}`, provide `aria-label` on icon-only buttons, and hide decorative SVGs with `aria-hidden='true'`.
