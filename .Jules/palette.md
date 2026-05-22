@@ -1,0 +1,3 @@
+## 2024-05-22 - Accessible Grouped Toggle Buttons
+**Learning:** Grouped icon-only toggle buttons (like view mode switches) require semantic grouping (`role="group"`, `aria-label`), active state indication (`aria-pressed`), accessible names for icons (`aria-label` replacing/supplementing `title`), and hidden decorative elements (`aria-hidden="true"` on SVGs) for screen reader accessibility.
+**Action:** Always wrap grouped toggles in a `role="group"` container, add `aria-pressed` for stateful buttons, and explicitly hide decorative inline SVGs to ensure correct reading order and state communication for assistive technologies.
