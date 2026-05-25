@@ -139,7 +139,15 @@ export function ImageUpload({ value, onChange, type = 'course', label = 'صور�
       ) : (
         <Card
           variant='bordered'
-          className='flex cursor-pointer flex-col items-center justify-center border-2 border-dashed border-neutral-300 p-8 transition hover:border-primary'
+          role='button'
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault()
+              fileInputRef.current?.click()
+            }
+          }}
+          className='flex cursor-pointer flex-col items-center justify-center border-2 border-dashed border-neutral-300 p-8 transition hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2'
           onClick={() => fileInputRef.current?.click()}
         >
           <svg
