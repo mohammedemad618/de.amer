@@ -6,6 +6,7 @@ type ProgressBarProps = {
   showLabel?: boolean
   size?: 'sm' | 'md' | 'lg'
   variant?: 'primary' | 'success' | 'warning' | 'info'
+  ariaLabel?: string
 }
 
 const sizeClasses = {
@@ -26,7 +27,8 @@ export function ProgressBar({
   className,
   showLabel = false,
   size = 'md',
-  variant = 'primary'
+  variant = 'primary',
+  ariaLabel = 'التقدم'
 }: ProgressBarProps) {
   const clampedValue = Math.min(100, Math.max(0, value))
 
@@ -45,6 +47,11 @@ export function ProgressBar({
             variantClasses[variant]
           )}
           style={{ width: `${clampedValue}%` }}
+          role='progressbar'
+          aria-valuenow={clampedValue}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-label={ariaLabel}
         />
       </div>
     </div>
