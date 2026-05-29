@@ -1,0 +1,3 @@
+## 2024-05-29 - Improve Data Table and Filter Accessibility
+**Learning:** Found an accessibility anti-pattern in the table component where sortable interactive buttons lacked `aria-sort` on parent `<th>` elements. Additionally, filtering tabs were visually obvious but lacked semantic grouping (`role="group"`) and state indication (`aria-pressed`). Search inputs using only placeholders lack robust accessible names.
+**Action:** Applied `aria-sort` conditionally on `<th>` elements. Added `role="group"` and `aria-label` to the filter container, `aria-pressed` to filter buttons, and explicit `aria-label` to the search input. This improves the screen reader experience significantly for list operations.
