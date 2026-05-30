@@ -1,0 +1,3 @@
+## 2024-05-30 - Accessible Progress Bars and Table Headers
+**Learning:** Custom `div`-based progress bars lack semantic meaning for assistive technologies, and sortable table headers often misplace the `aria-sort` attribute on the interactive button rather than the `<th>` cell.
+**Action:** Always include `role="progressbar"`, an appropriate `aria-label`, and the corresponding `aria-valuenow`, `aria-valuemin`, and `aria-valuemax` attributes for screen reader accessibility on progress bars. Place the `aria-sort` attribute directly on the `<th>` element rather than on the interactive `<button>` within it.
