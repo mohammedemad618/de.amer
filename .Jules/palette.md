@@ -1,0 +1,3 @@
+## 2024-05-31 - Keyboard Accessibility for Custom File Uploads
+**Learning:** Custom file upload components built with interactive divs or Cards visually hide the actual `<input type="file">`. To ensure these are accessible to keyboard and screen reader users, they require explicit `role="button"`, `tabIndex={0}`, an `aria-label`, a visible focus state, and an `onKeyDown` handler to simulate clicks on the 'Enter' or 'Space' keys.
+**Action:** When implementing custom upload zones, always add explicit ARIA button roles, `tabIndex`, keyboard event handlers, and `focus-visible` styles instead of relying solely on pointer events.
