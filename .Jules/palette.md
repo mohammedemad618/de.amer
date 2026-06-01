@@ -1,0 +1,3 @@
+## 2024-05-18 - Course Table Accessibility
+**Learning:** Using `aria-sort` must be applied directly on the `<th>` elements to correctly identify sort state to screen readers rather than on the nested interactive buttons. Additionally, search results require a persistent element with `aria-live` to predictably announce dynamic filtering changes without unmounting the element itself. Grouped filter buttons also need `role="group"`, `aria-label`, and `aria-pressed` to correctly convey their relationship and state.
+**Action:** When creating sortable tables or filterable data lists, ensure `aria-sort` is on headers, a visually hidden persistent `aria-live` announcer is present, and toggle buttons are semantically grouped with `aria-pressed`.
