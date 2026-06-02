@@ -1,0 +1,3 @@
+## 2024-06-02 - Accessible Custom Progress Bars
+**Learning:** Custom `div`-based progress bars or loading indicators are completely opaque to screen readers by default. They must be explicitly provided with ARIA attributes to communicate their state and purpose.
+**Action:** Always include `role="progressbar"`, an appropriate `aria-label`, and the corresponding `aria-valuenow`, `aria-valuemin`, and `aria-valuemax` attributes on the root container. Visually redundant text labels should be explicitly hidden with `aria-hidden="true"` to prevent duplicated or unstructured announcements by assistive technologies. Added optional `ariaLabel` prop to allow localization and contextual overrides.
