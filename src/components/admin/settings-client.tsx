@@ -903,6 +903,7 @@ export function SettingsClient() {
             <Input
               type='text'
               placeholder='ابحث في الإعدادات...'
+              aria-label='البحث في الإعدادات'
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className='w-full pr-12 bg-white border-neutral-300 focus:border-primary focus:ring-2 focus:ring-primary/20'
