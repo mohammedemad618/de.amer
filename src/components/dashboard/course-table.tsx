@@ -126,6 +126,7 @@ export function CourseTable({ enrollments }: CourseTableProps) {
           <input
             type='text'
             placeholder='بحث في الدورات...'
+            aria-label='بحث في الدورات'
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className='rounded-lg border border-neutral-200 bg-white px-3 py-2 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20'
