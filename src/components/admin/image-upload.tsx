@@ -138,8 +138,17 @@ export function ImageUpload({ value, onChange, type = 'course', label = 'صور�
         </Card>
       ) : (
         <Card
+          role='button'
+          tabIndex={0}
+          aria-label='انقر لرفع صورة'
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault()
+              fileInputRef.current?.click()
+            }
+          }}
           variant='bordered'
-          className='flex cursor-pointer flex-col items-center justify-center border-2 border-dashed border-neutral-300 p-8 transition hover:border-primary'
+          className='flex cursor-pointer flex-col items-center justify-center border-2 border-dashed border-neutral-300 p-8 transition hover:border-primary focus-ring'
           onClick={() => fileInputRef.current?.click()}
         >
           <svg
@@ -167,7 +176,7 @@ export function ImageUpload({ value, onChange, type = 'course', label = 'صور�
         type='file'
         accept='image/jpeg,image/jpg,image/png,image/webp,image/gif'
         onChange={handleFileSelect}
-        className='hidden'
+        className='sr-only'
         disabled={uploading}
       />
     </div>

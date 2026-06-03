@@ -1,0 +1,3 @@
+## 2024-06-03 - Accessible custom file upload component
+**Learning:** Custom file upload components built with `div` that visually hide `<input type="file">` lack proper keyboard accessibility by default.
+**Action:** When creating custom upload dropzones, explicitly include `role="button"`, `tabIndex={0}`, proper `onKeyDown` handlers (for Enter/Space), and appropriate focus states (e.g., `focus-visible` or `focus-ring`) to ensure full keyboard accessibility. Furthermore, use `sr-only` instead of `hidden` on the `<input type="file">` to ensure it remains in the accessibility tree while visually hidden.
