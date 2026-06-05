@@ -1,0 +1,3 @@
+## 2024-06-05 - Dynamic Filtering Accessibility
+**Learning:** When using dynamic client-side filtering, screen reader users miss visual updates to result counts if they aren't explicitly announced. Conditionally rendering the `aria-live` container itself can prevent it from working reliably.
+**Action:** Always apply `aria-live="polite"` and `aria-atomic="true"` to persistently rendered result count indicators so changes are reliably announced without disrupting the user's flow.
