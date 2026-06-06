@@ -993,7 +993,19 @@ export function SettingsClient() {
             تصدير الإعدادات
           </Button>
           <label className='cursor-pointer'>
-            <span className='inline-flex items-center gap-2 rounded-xl border border-neutral-300 bg-white px-4 py-2 text-sm font-semibold text-neutral-700 transition hover:bg-neutral-50 disabled:cursor-not-allowed disabled:opacity-50' style={{ pointerEvents: batchSaving ? 'none' : 'auto' }}>
+            <span
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  const input = e.currentTarget.querySelector('input[type="file"]') as HTMLInputElement;
+                  if (input) input.click();
+                }
+              }}
+              className='inline-flex items-center gap-2 rounded-xl border border-neutral-300 bg-white px-4 py-2 text-sm font-semibold text-neutral-700 transition hover:bg-neutral-50 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none'
+              style={{ pointerEvents: batchSaving ? 'none' : 'auto' }}
+            >
               <svg className='h-4 w-4' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
                 <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12' />
               </svg>
@@ -1002,8 +1014,9 @@ export function SettingsClient() {
                 type='file'
                 accept='.json'
                 onChange={handleImport}
-                className='hidden'
+                className='sr-only'
                 disabled={batchSaving}
+                tabIndex={-1}
               />
             </span>
           </label>
