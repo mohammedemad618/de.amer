@@ -1,0 +1,3 @@
+## 2024-06-08 - Accessible Div-Based Progress Bars
+**Learning:** Custom div-based progress bars lack intrinsic semantic meaning and require explicit ARIA attributes (`role="progressbar"`, `aria-valuenow`, `aria-valuemin`, `aria-valuemax`, `aria-label`) to be properly interpreted by screen readers. Furthermore, providing `aria-label` as an optional prop ensures reusability across different localized contexts. Visually redundant text labels should be explicitly hidden with `aria-hidden="true"` to prevent duplicate announcements.
+**Action:** Always add `role="progressbar"` with accompanying `aria-*` state/property attributes to non-native progress indicators. Expose `aria-label` as a component prop. Hide visual labels that duplicate semantic state.
