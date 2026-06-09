@@ -1,0 +1,3 @@
+## 2024-06-09 - Accessible External Links in RTL
+**Learning:** Users of assistive technologies and visual users both need clear indicators when a link opens in a new tab (`target="_blank"`). In Arabic (RTL) contexts, visual indicators (icons) should be placed with appropriate margin direction (e.g., `mr-2`), and `aria-label`s must append clear textual explanations like `(يفتح في نافذة جديدة)`.
+**Action:** Always append an explanatory `aria-label` and include a visual external link SVG icon with correct RTL spacing when rendering `target="_blank"` links or buttons.
