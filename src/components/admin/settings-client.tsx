@@ -910,9 +910,14 @@ export function SettingsClient() {
           </div>
           <div className='flex gap-2'>
             {/* View Mode Toggle */}
-            <div className='flex rounded-xl border border-neutral-300 bg-white p-1'>
+            <div
+              role='group'
+              aria-label='طريقة العرض'
+              className='flex rounded-xl border border-neutral-300 bg-white p-1'
+            >
               <button
                 onClick={() => setViewMode('grid')}
+                aria-pressed={viewMode === 'grid'}
                 className={cn(
                   'rounded-lg px-3 py-2 text-sm font-semibold transition-all',
                   viewMode === 'grid'
@@ -927,6 +932,7 @@ export function SettingsClient() {
               </button>
               <button
                 onClick={() => setViewMode('list')}
+                aria-pressed={viewMode === 'list'}
                 className={cn(
                   'rounded-lg px-3 py-2 text-sm font-semibold transition-all',
                   viewMode === 'list'
