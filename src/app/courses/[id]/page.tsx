@@ -180,7 +180,7 @@ export default async function CourseDetailsPage({ params }: { params: { id: stri
                       </Button>
                       {hasMeetingLink && (
                         <Button asChild variant='secondary' className='w-full'>
-                          <a href={course.meetingLink!} target='_blank' rel='noopener noreferrer'>
+                          <a href={course.meetingLink!} target='_blank' rel='noopener noreferrer' aria-label='انضم إلى الاجتماع (يفتح في نافذة جديدة)'>
                             🎥 انضم إلى الاجتماع
                           </a>
                         </Button>
@@ -276,7 +276,7 @@ export default async function CourseDetailsPage({ params }: { params: { id: stri
                       </Button>
                       {hasMeetingLink && (
                         <Button asChild variant='secondary'>
-                          <a href={course.meetingLink!} target='_blank' rel='noopener noreferrer'>
+                          <a href={course.meetingLink!} target='_blank' rel='noopener noreferrer' aria-label='انضم إلى الاجتماع (يفتح في نافذة جديدة)'>
                             🎥 انضم إلى الاجتماع
                           </a>
                         </Button>
