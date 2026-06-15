@@ -1,0 +1,3 @@
+## 2024-05-24 - File Input Accessibility
+**Learning:** Custom file upload components built with `div` or `Card` and `onClick` that visually hide the actual `<input type="file">` must be accessible. When an input is `hidden` via CSS (like `display: none` or Tailwind`s `hidden` class), it cannot receive keyboard focus, completely locking out keyboard users. A custom visual upload trigger needs to be focusable and triggerable via keyboard.
+**Action:** Replace `hidden` with `sr-only` to visually hide the input but keep it focusable, OR make the wrapping container focusable and handle keyboard events (Enter/Space) to trigger the hidden file input, adding `role="button"` and `tabIndex={0}` to the container. The second approach is better for custom `div` elements.
