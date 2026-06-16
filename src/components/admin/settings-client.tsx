@@ -862,6 +862,8 @@ export function SettingsClient() {
             return (
               <button
                 key={category}
+                type='button'
+                aria-pressed={isActive}
                 onClick={() => {
                   setActiveTab(category)
                   setSearchQuery('')
