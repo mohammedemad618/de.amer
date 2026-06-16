@@ -1,0 +1,3 @@
+## 2026-06-16 - Add accessibility labels to interactive elements
+**Learning:** In Arabic (RTL) applications, icon-only buttons or interactive input fields must use proper `aria-label` attributes and stateful controls like group toggles require the `aria-pressed` property. Additionally, input fields lacking labels should use semantic `aria-label` for assistive technologies, and group selectors need a `role='group'` with `aria-label`.
+**Action:** Always wrap toggle groups in `role='group'` with an `aria-label`, use `aria-pressed` to denote active states, and ensure all icon-only buttons and input fields feature explicitly translated ARIA labels.

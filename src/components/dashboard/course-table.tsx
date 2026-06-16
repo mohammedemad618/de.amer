@@ -6,7 +6,6 @@ import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { ProgressBar } from './progress-bar'
-import { cn } from '@/lib/utils/cn'
 
 type Enrollment = {
   id: string
@@ -110,13 +109,14 @@ export function CourseTable({ enrollments }: CourseTableProps) {
       {/* Filters and Search */}
       <div className='border-b border-neutral-200 bg-neutral-50/50 p-4'>
         <div className='flex flex-col gap-4 md:flex-row md:items-center md:justify-between'>
-          <div className='flex flex-wrap gap-2'>
+          <div className='flex flex-wrap gap-2' role='group' aria-label='تصفية الدورات حسب الحالة'>
             {(['all', 'ACTIVE', 'COMPLETED'] as const).map((status) => (
               <Button
                 key={status}
                 variant={filterStatus === status ? 'primary' : 'outline'}
                 size='sm'
                 onClick={() => setFilterStatus(status)}
+                aria-pressed={filterStatus === status}
                 className='text-xs'
               >
                 {status === 'all' ? 'الكل' : status === 'ACTIVE' ? 'نشطة' : 'مكتملة'} ({statusCounts[status]})
@@ -125,6 +125,7 @@ export function CourseTable({ enrollments }: CourseTableProps) {
           </div>
           <input
             type='text'
+            aria-label='بحث في الدورات'
             placeholder='بحث في الدورات...'
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
