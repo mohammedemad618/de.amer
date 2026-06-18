@@ -902,6 +902,7 @@ export function SettingsClient() {
             </div>
             <Input
               type='text'
+              aria-label='ابحث في الإعدادات'
               placeholder='ابحث في الإعدادات...'
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}

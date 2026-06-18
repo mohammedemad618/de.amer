@@ -116,6 +116,7 @@ export function CourseTable({ enrollments }: CourseTableProps) {
                 key={status}
                 variant={filterStatus === status ? 'primary' : 'outline'}
                 size='sm'
+                aria-pressed={filterStatus === status}
                 onClick={() => setFilterStatus(status)}
                 className='text-xs'
               >
@@ -125,6 +126,7 @@ export function CourseTable({ enrollments }: CourseTableProps) {
           </div>
           <input
             type='text'
+            aria-label='بحث في الدورات'
             placeholder='بحث في الدورات...'
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
