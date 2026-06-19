@@ -45,8 +45,11 @@ export function ContactForm({ contactEmail, contactPhone }: { contactEmail?: str
           <p className='text-sm text-neutral-600'>احصل على رد فوري وساعدنا في تجهيز تفاصيلك بشكل أسرع.</p>
           {contactPhone && (
             <Button asChild variant='secondary'>
-              <a href={`https://wa.me/${contactPhone.replace(/[^0-9]/g, '')}`} target='_blank' rel='noreferrer'>
+              <a href={`https://wa.me/${contactPhone.replace(/[^0-9]/g, '')}`} target='_blank' rel='noreferrer' aria-label='محادثة عبر واتساب (يفتح في نافذة جديدة)' className='inline-flex items-center'>
                 محادثة عبر واتساب
+                <svg className='mr-2 h-4 w-4' fill='none' viewBox='0 0 24 24' stroke='currentColor' aria-hidden='true'>
+                  <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14' />
+                </svg>
               </a>
             </Button>
           )}
