@@ -1,0 +1,3 @@
+## 2024-10-24 - Accessible Password Toggle UI in RTL
+**Learning:** In-form toggle buttons (like password visibility) require `type="button"` to prevent accidental form submission. When positioning absolutely within an input field in a Right-To-Left (RTL) layout, the icon must be positioned on the physical left (e.g. `left-3`) to align with the logical end of the text. Furthermore, communicating the toggle state dynamically to screen readers is efficiently achieved using `aria-pressed`.
+**Action:** Always implement `type="button"`, `aria-label`, and `aria-pressed` for visibility toggles, and explicitly handle RTL absolute positioning (`left-X`) for inline input icons in this codebase.
