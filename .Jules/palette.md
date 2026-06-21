@@ -1,0 +1,3 @@
+## 2024-06-21 - Add ARIA attributes to grouped toggles and sortable data tables
+**Learning:** State toggles like group filters often lack accessibility context, while interactive search inputs using only placeholders fail to announce correctly for screen readers. Furthermore, sort indicators placed on buttons within table headers are not correctly conveyed as the column's overall sort state to assistive technologies.
+**Action:** Ensure toggle groups utilize `role="group"`, an `aria-label`, and `aria-pressed` on the buttons themselves. Add clear `aria-label`s to inputs relying solely on placeholders. In sortable data tables, place the `aria-sort` attribute (e.g., 'ascending', 'descending', or 'none') directly on the `<th>` cell rather than on the sorting `<button>`.
