@@ -1,0 +1,3 @@
+## 2024-05-24 - Accessible Sortable Tables and Search Inputs
+**Learning:** For sortable data tables, `aria-sort` ('ascending', 'descending', or 'none') must be placed on the `<th>` element rather than the interactive button within it, as the header cell is responsible for communicating the column's state to screen readers. For generic search inputs with only visual placeholders, `aria-label` must be provided, and related filter buttons need `role="group"` on their container and `aria-pressed` to indicate state.
+**Action:** Always add `aria-sort` to `<th>` for sortable columns, `aria-label` to search inputs lacking a visual label, and `aria-pressed` / `role="group"` for toggle buttons that act as filters.
