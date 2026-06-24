@@ -138,37 +138,53 @@ export function CourseTable({ enrollments }: CourseTableProps) {
         <table className='w-full'>
           <thead className='bg-neutral-50'>
             <tr>
-              <th className='px-4 py-3 text-right text-xs font-semibold text-neutral-600'>
+              <th
+                className='px-4 py-3 text-right text-xs font-semibold text-neutral-600'
+                aria-sort={sortField === 'title' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}
+              >
                 <button
                   onClick={() => handleSort('title')}
                   className='flex items-center gap-1 hover:text-primary'
+                  aria-label='فرز حسب الدورة'
                 >
                   الدورة
                   {sortField === 'title' && (sortDirection === 'asc' ? ' ↑' : ' ↓')}
                 </button>
               </th>
-              <th className='px-4 py-3 text-right text-xs font-semibold text-neutral-600'>
+              <th
+                className='px-4 py-3 text-right text-xs font-semibold text-neutral-600'
+                aria-sort={sortField === 'category' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}
+              >
                 <button
                   onClick={() => handleSort('category')}
                   className='flex items-center gap-1 hover:text-primary'
+                  aria-label='فرز حسب الفئة'
                 >
                   الفئة
                   {sortField === 'category' && (sortDirection === 'asc' ? ' ↑' : ' ↓')}
                 </button>
               </th>
-              <th className='px-4 py-3 text-right text-xs font-semibold text-neutral-600'>
+              <th
+                className='px-4 py-3 text-right text-xs font-semibold text-neutral-600'
+                aria-sort={sortField === 'progress' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}
+              >
                 <button
                   onClick={() => handleSort('progress')}
                   className='flex items-center gap-1 hover:text-primary'
+                  aria-label='فرز حسب التقدم'
                 >
                   التقدم
                   {sortField === 'progress' && (sortDirection === 'asc' ? ' ↑' : ' ↓')}
                 </button>
               </th>
-              <th className='px-4 py-3 text-right text-xs font-semibold text-neutral-600'>
+              <th
+                className='px-4 py-3 text-right text-xs font-semibold text-neutral-600'
+                aria-sort={sortField === 'updated' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}
+              >
                 <button
                   onClick={() => handleSort('updated')}
                   className='flex items-center gap-1 hover:text-primary'
+                  aria-label='فرز حسب آخر تحديث'
                 >
                   آخر تحديث
                   {sortField === 'updated' && (sortDirection === 'asc' ? ' ↑' : ' ↓')}
