@@ -110,13 +110,14 @@ export function CourseTable({ enrollments }: CourseTableProps) {
       {/* Filters and Search */}
       <div className='border-b border-neutral-200 bg-neutral-50/50 p-4'>
         <div className='flex flex-col gap-4 md:flex-row md:items-center md:justify-between'>
-          <div className='flex flex-wrap gap-2'>
+          <div className='flex flex-wrap gap-2' role='group' aria-label='تصفية الدورات حسب الحالة'>
             {(['all', 'ACTIVE', 'COMPLETED'] as const).map((status) => (
               <Button
                 key={status}
                 variant={filterStatus === status ? 'primary' : 'outline'}
                 size='sm'
                 onClick={() => setFilterStatus(status)}
+                aria-pressed={filterStatus === status}
                 className='text-xs'
               >
                 {status === 'all' ? 'الكل' : status === 'ACTIVE' ? 'نشطة' : 'مكتملة'} ({statusCounts[status]})
@@ -126,10 +127,14 @@ export function CourseTable({ enrollments }: CourseTableProps) {
           <input
             type='text'
             placeholder='بحث في الدورات...'
+            aria-label='بحث في الدورات'
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className='rounded-lg border border-neutral-200 bg-white px-3 py-2 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20'
           />
+        </div>
+        <div className='sr-only' aria-live='polite' aria-atomic='true'>
+          {filteredAndSorted.length === 0 ? 'لا توجد دورات مطابقة للبحث' : `تم العثور على ${filteredAndSorted.length} دورة`}
         </div>
       </div>
 

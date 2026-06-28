@@ -1,0 +1,3 @@
+## 2024-11-20 - Accessible Filter Groups and Dynamic Count Announcements
+**Learning:** Placeholders are insufficient as accessible names for search inputs. Additionally, when using stateful filter buttons, screen readers require `aria-pressed` to announce their active state correctly, and a persistent `aria-live` region is essential to dynamically announce search and filter results (e.g. number of items found) since the table updates client-side without page reloads.
+**Action:** Always wrap filter buttons in `role="group"` with an `aria-label`, assign `aria-pressed` to active state toggles, and use a visually hidden persistent `aria-live` element to announce client-side filtering changes.
