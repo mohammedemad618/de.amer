@@ -1,0 +1,3 @@
+## 2024-06-29 - [Add ARIA to div-based progress bars]
+**Learning:** Custom `div`-based progress bars require explicit ARIA attributes (`role`, `aria-valuenow`, `aria-valuemin`, `aria-valuemax`) to be screen-reader accessible. Exposing `aria-label` as an optional prop with a localized default allows flexible usage while ensuring baseline accessibility. Child nodes containing visually redundant textual percentages should have `aria-hidden="true"` to prevent duplicate reading.
+**Action:** Always add standard ARIA progress bar attributes and optionally exposed labels when building or modifying custom non-native progress indicators.
