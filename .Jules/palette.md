@@ -1,0 +1,3 @@
+## 2024-10-24 - Accessible Dynamic Filtering Updates
+**Learning:** When using dynamic client-side filtering (like course search results), changes to the result count are not automatically announced to screen readers. Applying `aria-live="polite"` and `aria-atomic="true"` to a persistently rendered count indicator ensures assistive technologies notify the user of the new result count reliably. The element with `aria-live` must be persistently present in the DOM before its content changes to work properly across all screen readers.
+**Action:** Always add `aria-live` and `aria-atomic` to result count indicators and ensure their container is not conditionally rendered.

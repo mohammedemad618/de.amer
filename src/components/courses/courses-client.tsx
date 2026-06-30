@@ -58,7 +58,9 @@ export function CoursesClient({ courses, currency = 'USD' }: { courses: CourseSu
     <div className='space-y-8'>
       <Filters filters={filters} onChange={setFilters} />
       <div className='flex flex-wrap items-center justify-between gap-3'>
-        <p className='text-sm text-neutral-600'>عدد الدورات: {filteredCourses.length}</p>
+        <p aria-live='polite' aria-atomic='true' className='text-sm text-neutral-600'>
+          عدد الدورات: {filteredCourses.length}
+        </p>
         <Button variant='ghost' size='sm' onClick={() => setFilters(initialFilters)}>
           إعادة تعيين الفلاتر
         </Button>
