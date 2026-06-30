@@ -1,0 +1,3 @@
+## 2024-07-01 - Add Accessibility to Course Table
+**Learning:** When building sortable data tables and filter components, ARIA attributes are crucial. `aria-sort` must be on the `<th>` rather than the `<button>` to communicate the column state properly. Also, grouping filter buttons inside a container with `role="group"` and `aria-label`, using `aria-pressed` on the toggle buttons, and ensuring standalone text inputs (like searches) have `aria-label` provides a fully semantic structure for screen readers.
+**Action:** Always add `aria-sort` to table headers when making sortable columns, use `aria-pressed` for status toggles, and use `role="group"` with an `aria-label` when logically grouping these buttons.
