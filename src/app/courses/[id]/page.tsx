@@ -180,7 +180,10 @@ export default async function CourseDetailsPage({ params }: { params: { id: stri
                       </Button>
                       {hasMeetingLink && (
                         <Button asChild variant='secondary' className='w-full'>
-                          <a href={course.meetingLink!} target='_blank' rel='noopener noreferrer'>
+                          <a href={course.meetingLink!} target='_blank' rel='noopener noreferrer' aria-label='انضم إلى الاجتماع (يفتح في نافذة جديدة)'>
+                            <svg className='mr-2 h-4 w-4' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
+                              <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14' />
+                            </svg>
                             🎥 انضم إلى الاجتماع
                           </a>
                         </Button>
@@ -276,7 +279,10 @@ export default async function CourseDetailsPage({ params }: { params: { id: stri
                       </Button>
                       {hasMeetingLink && (
                         <Button asChild variant='secondary'>
-                          <a href={course.meetingLink!} target='_blank' rel='noopener noreferrer'>
+                          <a href={course.meetingLink!} target='_blank' rel='noopener noreferrer' aria-label='انضم إلى الاجتماع (يفتح في نافذة جديدة)'>
+                            <svg className='mr-2 h-4 w-4' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
+                              <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14' />
+                            </svg>
                             🎥 انضم إلى الاجتماع
                           </a>
                         </Button>
