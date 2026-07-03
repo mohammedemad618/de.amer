@@ -1,0 +1,3 @@
+## 2024-07-03 - Accessible Grouped Toggles
+**Learning:** Icon-only toggle buttons in groups often lack state and grouping context for screen readers. Simply providing a `title` isn't enough; the container needs `role="group"` with an `aria-label`, each button needs `aria-pressed` for state, `aria-label` for name, and `aria-hidden="true"` on the SVGs to prevent redundant readout.
+**Action:** Always apply the full suite of ARIA attributes (`role="group"`, `aria-label`, `aria-pressed`, and `aria-hidden="true"` on inner SVGs) when implementing custom UI toggle groups to ensure proper context and state announcement for assistive technologies.
