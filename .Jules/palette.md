@@ -1,0 +1,3 @@
+## 2024-07-04 - Grouped Toggle Buttons Accessibility
+**Learning:** Icon-only stateful toggle groups (like view mode switchers) often lack explicit semantic relationships and state indicators. Relying purely on visual cues or the `title` attribute is insufficient for assistive technologies.
+**Action:** Always wrap grouped toggle buttons in a container with `role="group"` and an `aria-label`. Individual toggle buttons must use `aria-pressed` to reflect their active state, explicit `aria-label`s since they only contain icons, and `aria-hidden="true"` on their inner `<svg>`s to prevent redundant screen reader announcements.
