@@ -1,0 +1,3 @@
+## 2025-07-05 - Add missing ARIA attributes to UI components
+**Learning:** Custom UI components like 'ProgressBar' require 'role="progressbar"' along with 'aria-valuenow', 'aria-valuemin', and 'aria-valuemax' attributes for accurate screen reader announcements. Additionally, sortable table columns need 'aria-sort' on the '<th>' element to convey sorting state, and the inner sort buttons should have descriptive 'aria-label's.
+**Action:** Always verify that visual feedback states (like progress amount or sort order) are adequately conveyed to assistive technologies using standard ARIA roles and properties.
