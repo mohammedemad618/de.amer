@@ -1,0 +1,3 @@
+## 2024-08-09 - [Course Table Accessibility Improvements]
+**Learning:** For sortable data tables, the `aria-sort` attribute ('ascending', 'descending', or 'none') must be placed directly on the `<th>` element rather than on the interactive `<button>` within it, as the header cell is responsible for communicating the column's overall sort state to assistive technologies. Additionally, group filter buttons require `role="group"` on their container and `aria-pressed` on the individual buttons to accurately convey their active state.
+**Action:** When implementing sortable tables or filter groups, ensure `aria-sort` is applied to the table headers and `aria-pressed`/`role="group"` are applied to stateful button groups to maintain full screen reader support.
