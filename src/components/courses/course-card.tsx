@@ -50,6 +50,7 @@ export function CourseCard({ course, currency = 'USD' }: CourseCardProps) {
         <span>{course.hours} ساعة تدريبية</span>
         <Link
           href={`/courses/${course.id}`}
+          aria-label={`تفاصيل الدورة: ${course.title}`}
           className={cn(
             'inline-flex items-center justify-center rounded-xl border border-primary px-4 py-2 text-sm font-semibold text-primary transition hover:bg-primary/10 focus-ring'
           )}
