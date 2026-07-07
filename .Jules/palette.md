@@ -1,0 +1,3 @@
+## 2024-07-07 - [Dynamic Course Filtering Accessibility]
+**Learning:** When client-side filtering changes result counts without reloading the page, screen reader users are left unaware of the update unless the count indicator has `aria-live` set. Additionally, links with generic text like "Course Details" must have descriptive `aria-label`s containing the course title to be unambiguous out of context.
+**Action:** Always wrap dynamically updating result counts in persistently rendered `aria-live="polite"` `aria-atomic="true"` regions, and use template literals to provide descriptive `aria-label`s for generic action links inside cards.
